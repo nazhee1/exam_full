@@ -1,0 +1,27 @@
+{% extends 'base/base.html' %}
+{% block title %}Изменить статус{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header"><h4 class="mb-0">Изменить статус заказа #{{ order.id }}</h4></div>
+            <div class="card-body">
+                <p><strong>Товар:</strong> {{ order.product.name }}</p>
+                <p><strong>Клиент:</strong> {{ order.client.username }}</p>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label" for="status">Статус</label>
+                        <select class="form-select" name="status" id="status">
+                            {% for status in statuses %}
+                                <option value="{{ status.id }}" {% if order.status_id == status.id %}selected{% endif %}>{{ status.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Сохранить</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
